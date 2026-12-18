@@ -40,7 +40,7 @@
 - Consumes: Current `index.html` at commit `5151669` and all 28 current local asset references.
 - Produces: Dependency-free test helpers that later tasks extend; new hero, metrics and How I Work sections.
 
-- [ ] **Step 1: Write failing tests for the new opening structure**
+- [x] **Step 1: Write failing tests for the new opening structure**
 
 Create `unittest` cases that parse `index.html` and assert:
 
@@ -52,31 +52,31 @@ Create `unittest` cases that parse `index.html` and assert:
 - the exact thesis proof sentence exists;
 - profile image and video references remain unchanged.
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: FAIL on missing new hero, metrics and flow content while preservation assertions pass.
 
-- [ ] **Step 3: Replace the hero copy and actions**
+- [x] **Step 3: Replace the hero copy and actions**
 
 Modify the existing hero markup with the exact approved positioning/practical lines, retain `images/profile.jpg`, link `View my work` to `#selected-work`, and link `Contact me` to `#contact`.
 
-- [ ] **Step 4: Add headline numbers and How I Work**
+- [x] **Step 4: Add headline numbers and How I Work**
 
 Insert semantic sections after the existing introduction video. Add only short method descriptions that explain the four named steps without introducing new factual claims. Add the exact thesis proof sentence.
 
-- [ ] **Step 5: Add responsive styles for the opening sections**
+- [x] **Step 5: Add responsive styles for the opening sections**
 
 Reuse existing design tokens. Metrics use a three-column desktop grid; the method uses a four-step desktop flow and a stacked mobile layout without horizontal overflow.
 
-- [ ] **Step 6: Run tests and verify GREEN**
+- [x] **Step 6: Run tests and verify GREEN**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: PASS.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add index.html tests/test_portfolio.py

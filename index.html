@@ -242,22 +242,26 @@
         .hero .cta:hover::after {
             transform: translateX(4px);
         }
-            color: white;
-            text-decoration: none;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 0;
-            font-weight: 500;
-            font-size: 0.95rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            animation: fadeInUp 1s ease 0.6s both;
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .hero .cta:hover {
-            background: white;
-            color: #0a0a0a;
+        .hero .cta-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: none;
+        }
+
+        .hero .cta-secondary:hover {
             border-color: white;
+            box-shadow: none;
+        }
+
+        .hero .cta-secondary::after {
+            content: none;
         }
 
         .hero-image {
@@ -626,6 +630,95 @@
             aspect-ratio: 16 / 9;
             object-fit: cover;
             background: #111;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Headline Numbers */
+        .metrics {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .metrics li {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .metric-value {
+            display: block;
+            font-size: clamp(2.5rem, 6vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: #6366f1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* How I Work */
+        .method-flow {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .method-flow li {
+            position: relative;
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid #667eea;
+        }
+
+        .method-flow li:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            top: 50%;
+            right: -1.85rem;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .method-flow h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .method-flow p {
+            color: #555;
+        }
+
+        .method-proof {
+            max-width: 800px;
+            margin: 2rem auto 0;
+            padding: 1rem 1.25rem;
+            background: #e0e7ff;
+            border-radius: 8px;
+            text-align: center;
         }
 
         .skills-container {
@@ -1034,6 +1127,28 @@
                 border-radius: 10px;
             }
 
+            .metrics,
+            .method-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .method-flow {
+                gap: 2.25rem;
+            }
+
+            .method-flow li:not(:last-child)::after {
+                content: "↓";
+                top: auto;
+                right: auto;
+                bottom: -2rem;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
             nav a {
                 margin-left: 0;
                 font-size: 0.82rem;
@@ -1256,9 +1371,12 @@
         <div class="hero-content">
             <div class="hero-text">
                 <h1>PRISCILLA<br>PUSPITA</h1>
-                <p class="tagline">Marketing &amp; Communications</p>
-                <p class="description">I write, plan and coordinate communications, content and events for international brands, and use AI tools to work faster without lowering quality. Available for marketing and communications roles.</p>
-                <a href="#experience" class="cta">View work</a>
+                <p class="tagline">I make complex information clear for different audiences, and use data to check whether it worked.</p>
+                <p class="description">Based in Lelystad · Authorised to work in the Netherlands · English (fluent), Dutch (B1–B2), Indonesian (native)</p>
+                <div class="hero-actions">
+                    <a href="#selected-work" class="cta">View my work</a>
+                    <a href="#contact" class="cta cta-secondary">Contact me</a>
+                </div>
             </div>
             <div class="hero-image">
                 <img src="images/profile.jpg" alt="Priscilla Puspita">
@@ -1279,6 +1397,40 @@
                 </video>
             </div>
         </div>
+    </section>
+
+    <!-- Headline Numbers -->
+    <section id="headline-numbers" aria-labelledby="headline-numbers-title">
+        <h2 id="headline-numbers-title" class="visually-hidden">Headline numbers</h2>
+        <ul class="metrics">
+            <li><strong class="metric-value">500K+</strong> <span class="metric-label">audience reached at SkyTeam</span></li>
+            <li><strong class="metric-value">18</strong> <span class="metric-label">member airlines coordinated</span></li>
+            <li><strong class="metric-value">50+</strong> <span class="metric-label">PR pieces written in Jakarta</span></li>
+        </ul>
+    </section>
+
+    <!-- How I Work -->
+    <section id="how-i-work" aria-labelledby="how-i-work-title">
+        <h2 id="how-i-work-title">How I work</h2>
+        <ol class="method-flow">
+            <li>
+                <h3>Audience</h3>
+                <p>Work out who the information is for and what they need from it.</p>
+            </li>
+            <li>
+                <h3>Insight</h3>
+                <p>Look at what is and is not landing before deciding what to say.</p>
+            </li>
+            <li>
+                <h3>Content</h3>
+                <p>Write it plainly, in a format and tone that suits that audience.</p>
+            </li>
+            <li>
+                <h3>Measure</h3>
+                <p>Check the data to see whether it worked, then adjust.</p>
+            </li>
+        </ol>
+        <p class="method-proof">For my MA thesis, I analysed 100 NASA and SpaceX Instagram posts in RStudio: NASA averaged 195.6 words per caption to tell stories, SpaceX 14.1 to show performance.</p>
     </section>
 
     <!-- Skills Section -->
