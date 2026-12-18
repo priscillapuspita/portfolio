@@ -93,17 +93,17 @@ git commit -m "Restructure portfolio introduction"
 - Consumes: Opening structure from Task 1 and existing evidence blocks from the chronological Experience section.
 - Produces: `#selected-work`, five `.case-study` elements, stable IDs and pillar data attributes consumed by Task 3 filtering.
 
-- [ ] **Step 1: Add failing case-study tests**
+- [x] **Step 1: Add failing case-study tests**
 
 Assert the five exact IDs, their title/organisation/year/tag metadata, required context/action/result copy, correct placeholders, ordered template headings, and evidence references. Assert each case study has one or two valid pillar values.
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: FAIL because `#selected-work` and the case-study IDs do not exist.
 
-- [ ] **Step 3: Replace the chronological Experience section with Selected Work**
+- [x] **Step 3: Replace the chronological Experience section with Selected Work**
 
 Create the five cards exactly from the spec:
 
@@ -115,17 +115,17 @@ Create the five cards exactly from the spec:
 
 Use the shared template order and explicit placeholder copy. Preserve the two newsletter images, relevant Occam PDF URLs and two Techpanda screenshots inside their assigned cards.
 
-- [ ] **Step 4: Add filter controls and case-study styling**
+- [x] **Step 4: Add filter controls and case-study styling**
 
 Add the five buttons with `data-filter`, `aria-pressed`, and the existing visual language. Add tag styles, evidence grids and target offset styles for direct anchor links. Do not add filter behaviour yet.
 
-- [ ] **Step 5: Run tests and verify GREEN**
+- [x] **Step 5: Run tests and verify GREEN**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: PASS for content, structure, IDs and assigned samples.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add index.html tests/test_portfolio.py

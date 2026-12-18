@@ -189,5 +189,186 @@ class OpeningStructureTests(PortfolioTestCase):
         self.assertIsNotNone(video.find("source", src="videos/priscilla-intro.mp4"))
 
 
+PILLARS = {
+    "content": "Content & storytelling",
+    "communications": "Communications & stakeholders",
+    "events": "Events & projects",
+    "data": "Data & insight",
+}
+
+RESULT_PLACEHOLDER = "[RESULT TO CONFIRM]"
+DETAIL_PLACEHOLDER = "[TO CONFIRM]"
+
+CASE_STUDIES = {
+    "skyteam-analysis": {
+        "title": "What was and wasn't landing",
+        "meta": "SkyTeam Airline Alliance · 2025–2026",
+        "pillars": ["data", "communications"],
+        "context": "SkyTeam communicates with internal and external, B2B and B2C audiences across 18 member airlines.",
+        "did": (
+            "On my own initiative, I analysed which internal and external communications were and weren't working. "
+            "I found that SkyTeam's blend of travel and business tones stood out against competitors, while product "
+            "and sustainability messages were getting lost. I presented recommendations to the team."
+        ),
+        "result": RESULT_PLACEHOLDER,
+        "samples": [],
+    },
+    "skyteam-25th-anniversary": {
+        "title": "SkyTeam's 25th anniversary, Paris",
+        "meta": "SkyTeam Airline Alliance · November 2025",
+        "pillars": ["events"],
+        "context": "SkyTeam's 25th anniversary event took place in Paris in November 2025.",
+        "did": "Briefed venues and vendors; supported communications, logistics and on-site delivery.",
+        "result": RESULT_PLACEHOLDER,
+        "samples": [],
+    },
+    "skyteam-communications": {
+        "title": "Internal and partner communications",
+        "meta": "SkyTeam Airline Alliance · 2025–2026",
+        "pillars": ["communications"],
+        "context": "InHouse served staff and InTouch supported communications for 18 member airlines.",
+        "did": (
+            "Managed content calendars, stakeholder input and approvals in ClickUp. "
+            "Helped automate approval requests and restructure content workflows."
+        ),
+        "result": "Improved recurring processes by 25%.",
+        "samples": [
+            "images/skyteam/newsletters/InHouse_InTouch_Feb_2025.png",
+            "images/skyteam/newsletters/Newsletter_Screenshot_2.png",
+        ],
+    },
+    "occam-content": {
+        "title": "Content for international clients",
+        "meta": "Occam Komunikasi · 2022–2023",
+        "pillars": ["content", "communications"],
+        "context": "Managed eight concurrent client projects in Jakarta.",
+        "did": (
+            "Wrote 50+ press releases, articles, reports, presentations and social posts. "
+            "Published work included Allianz, Kearney and NZTE Industry 4.0 material."
+        ),
+        "result": RESULT_PLACEHOLDER,
+        "samples": [
+            "pdfs/occam/Allianz_Women_Empowerment.pdf",
+            "pdfs/occam/Allianz_Tips_Ramadan.pdf",
+            "pdfs/occam/Allianz_Rainfall_Flood_Risk.pdf",
+            "pdfs/occam/Kearney_Digital_Health_Applications.pdf",
+            "pdfs/occam/Kearney_Women_Leadership.pdf",
+            "pdfs/occam/NZTE_Industry_4_Food_Beverage.pdf",
+            "pdfs/occam/NZTE_Industry_4_Technology.pdf",
+        ],
+    },
+    "techpanda-content": {
+        "title": "Consumer technology content",
+        "meta": "Techpanda.nl · 2026–now",
+        "pillars": ["content", "data"],
+        "context": "Produced 10+ consumer technology buying guides.",
+        "did": (
+            "Used keyword research, headings, meta titles and descriptions, internal linking and Google Analytics. "
+            "Used generative AI for ideation, structure and editing, and fact-checked every claim."
+        ),
+        "result": RESULT_PLACEHOLDER,
+        "samples": [
+            "images/techpanda/techpanda-homepage.png",
+            "images/techpanda/techpanda-advice.png",
+        ],
+    },
+}
+
+TEMPLATE_HEADINGS = ["Context", "What I did", "Result", "Samples and links"]
+
+
+def local_refs(node):
+    """Local src/poster values and PDF hrefs inside a node, in document order."""
+    refs = []
+    for element in node.iter():
+        for attr in ("src", "poster"):
+            value = element.attrs.get(attr)
+            if value and not value.startswith(("http:", "https:", "data:")):
+                refs.append(value)
+        href = element.attrs.get("href") or ""
+        if href.endswith(".pdf"):
+            refs.append(href)
+    return refs
+
+
+def template_blocks(card):
+    """Map each template heading inside a case study to the text that follows it."""
+    blocks, current = {}, None
+    for child in card.children:
+        if not isinstance(child, Node):
+            continue
+        if child.tag == "h4":
+            current = child.text()
+            blocks[current] = []
+        elif current:
+            blocks[current].append(child)
+    return blocks
+
+
+class CaseStudyTests(PortfolioTestCase):
+    def cards(self):
+        return self.section("selected-work").with_class("case-study")
+
+    def test_selected_work_has_five_case_studies_in_order(self):
+        self.assertEqual([card.attrs.get("id") for card in self.cards()], list(CASE_STUDIES))
+
+    def test_case_study_metadata(self):
+        for card in self.cards():
+            spec = CASE_STUDIES[card.attrs["id"]]
+            with self.subTest(card=card.attrs["id"]):
+                self.assertEqual(card.tag, "article")
+                self.assertEqual(card.find("h3").text(), spec["title"])
+                meta = card.with_class("case-meta")[0]
+                self.assertTrue(meta.text().startswith(spec["meta"]))
+                tags = [tag.text() for tag in meta.with_class("pillar-tag")]
+                self.assertEqual(tags, [PILLARS[p] for p in spec["pillars"]])
+
+    def test_case_study_pillars_are_valid(self):
+        for card in self.cards():
+            pillars = card.attrs.get("data-pillars", "").split()
+            with self.subTest(card=card.attrs["id"]):
+                self.assertIn(len(pillars), (1, 2))
+                self.assertTrue(set(pillars) <= set(PILLARS))
+                self.assertEqual(pillars, CASE_STUDIES[card.attrs["id"]]["pillars"])
+
+    def test_case_study_template_order_and_copy(self):
+        for card in self.cards():
+            spec = CASE_STUDIES[card.attrs["id"]]
+            with self.subTest(card=card.attrs["id"]):
+                headings = [h.text() for h in card.children if isinstance(h, Node) and h.tag == "h4"]
+                self.assertEqual(headings, TEMPLATE_HEADINGS)
+                blocks = template_blocks(card)
+                text = {k: " ".join(n.text() for n in v) for k, v in blocks.items()}
+                self.assertEqual(text["Context"], spec["context"])
+                self.assertEqual(text["What I did"], spec["did"])
+                self.assertEqual(text["Result"], spec["result"])
+
+    def test_case_study_samples(self):
+        for card in self.cards():
+            spec = CASE_STUDIES[card.attrs["id"]]
+            with self.subTest(card=card.attrs["id"]):
+                samples = template_blocks(card)["Samples and links"]
+                refs = [ref for node in samples for ref in local_refs(node)]
+                self.assertEqual(refs, spec["samples"])
+                if not spec["samples"]:
+                    self.assertEqual(" ".join(n.text() for n in samples), DETAIL_PLACEHOLDER)
+
+    def test_filter_controls(self):
+        buttons = self.section("selected-work").find_all("button")
+        self.assertEqual(
+            [(b.attrs.get("data-filter"), b.text()) for b in buttons],
+            [("all", "All")] + list(PILLARS.items()),
+        )
+        for button in buttons:
+            with self.subTest(button=button.text()):
+                self.assertEqual(button.attrs.get("type"), "button")
+                expected = "true" if button.attrs["data-filter"] == "all" else "false"
+                self.assertEqual(button.attrs.get("aria-pressed"), expected)
+
+    def test_old_experience_section_removed(self):
+        self.assertIsNone(self.doc.by_id("experience"))
+        self.assertFalse(self.body.find_all("a", href="#experience"))
+
+
 if __name__ == "__main__":
     unittest.main()

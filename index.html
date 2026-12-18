@@ -396,6 +396,107 @@
             color: #667eea;
         }
 
+        /* Selected Work */
+        section[id],
+        .case-study {
+            scroll-margin-top: 5rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #333;
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 0.55rem 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .filter-btn:hover {
+            border-color: #6366f1;
+        }
+
+        .filter-btn[aria-pressed="true"] {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .case-study-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .case-study {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .case-study h3 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .case-org {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .pillar-tag {
+            background: #e0e7ff;
+            color: #6366f1;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .case-study > h4 {
+            margin-top: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #6366f1;
+        }
+
+        .case-study > p {
+            color: #555;
+        }
+
+        .placeholder {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border: 1px dashed #667eea;
+            border-radius: 4px;
+            background: #f5f7fa;
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
         /* Gallery */
         .gallery {
             display: grid;
@@ -1149,6 +1250,35 @@
                 justify-content: center;
             }
 
+            section[id],
+            .case-study {
+                scroll-margin-top: 7rem;
+            }
+
+            .filter-bar {
+                justify-content: flex-start;
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                font-size: 0.88rem;
+                padding: 0.5rem 0.9rem;
+            }
+
+            .case-study {
+                padding: 1.25rem;
+                border-radius: 12px;
+                min-width: 0;
+            }
+
+            .case-study h3 {
+                font-size: 1.25rem;
+            }
+
+            .case-study p {
+                overflow-wrap: anywhere;
+            }
+
             nav a {
                 margin-left: 0;
                 font-size: 0.82rem;
@@ -1351,7 +1481,7 @@
         <div class="container">
             <a href="#" class="logo">Priscilla Puspita</a>
             <div>
-                <a href="#experience">Experience</a>
+                <a href="#selected-work">Work</a>
                 <a href="#education">Education</a>
                 <a href="#skills">Skills</a>
                 <a href="#contact">Contact</a>
@@ -1466,30 +1596,141 @@
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience">
-        <h2>Experience</h2>
-        <p class="section-subtitle">Selected work across digital content, growth research, social media, marketing operations, analytics, and multi-stakeholder coordination.</p>
-        
-        <div class="experience-grid">
+    <!-- Selected Work -->
+    <section id="selected-work" aria-labelledby="selected-work-title">
+        <h2 id="selected-work-title">Selected work</h2>
+        <p class="section-subtitle">Five case studies. Filter them by the skill you are hiring for.</p>
 
-            <!-- Techpanda.nl -->
-            <div class="experience-card">
-                <h3>Digital Operations &amp; Workflow Support</h3>
-                <p class="company">Techpanda.nl</p>
-                <div class="meta">
-                    <span class="type">Part-time</span>
-                    <span class="location">Remote</span>
-                    <span class="date">Jun 2026 – Present</span>
+        <div class="filter-bar" role="group" aria-label="Filter case studies by skill">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="content" aria-pressed="false">Content &amp; storytelling</button>
+            <button type="button" class="filter-btn" data-filter="communications" aria-pressed="false">Communications &amp; stakeholders</button>
+            <button type="button" class="filter-btn" data-filter="events" aria-pressed="false">Events &amp; projects</button>
+            <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; insight</button>
+        </div>
+
+        <div class="case-study-grid">
+            <article class="case-study" id="skyteam-analysis" data-pillars="data communications" aria-labelledby="skyteam-analysis-title">
+                <h3 id="skyteam-analysis-title">What was and wasn't landing</h3>
+                <p class="case-meta"><span class="case-org">SkyTeam Airline Alliance · 2025–2026</span> <span class="pillar-tag">Data &amp; insight</span> <span class="pillar-tag">Communications &amp; stakeholders</span></p>
+                <h4>Context</h4>
+                <p>SkyTeam communicates with internal and external, B2B and B2C audiences across 18 member airlines.</p>
+                <h4>What I did</h4>
+                <p>On my own initiative, I analysed which internal and external communications were and weren't working. I found that SkyTeam's blend of travel and business tones stood out against competitors, while product and sustainability messages were getting lost. I presented recommendations to the team.</p>
+                <h4>Result</h4>
+                <p><span class="placeholder">[RESULT TO CONFIRM]</span></p>
+                <h4>Samples and links</h4>
+                <p><span class="placeholder">[TO CONFIRM]</span></p>
+            </article>
+
+            <article class="case-study" id="skyteam-25th-anniversary" data-pillars="events" aria-labelledby="skyteam-25th-anniversary-title">
+                <h3 id="skyteam-25th-anniversary-title">SkyTeam's 25th anniversary, Paris</h3>
+                <p class="case-meta"><span class="case-org">SkyTeam Airline Alliance · November 2025</span> <span class="pillar-tag">Events &amp; projects</span></p>
+                <h4>Context</h4>
+                <p>SkyTeam's 25th anniversary event took place in Paris in November 2025.</p>
+                <h4>What I did</h4>
+                <p>Briefed venues and vendors; supported communications, logistics and on-site delivery.</p>
+                <h4>Result</h4>
+                <p><span class="placeholder">[RESULT TO CONFIRM]</span></p>
+                <h4>Samples and links</h4>
+                <p><span class="placeholder">[TO CONFIRM]</span></p>
+            </article>
+
+            <article class="case-study" id="skyteam-communications" data-pillars="communications" aria-labelledby="skyteam-communications-title">
+                <h3 id="skyteam-communications-title">Internal and partner communications</h3>
+                <p class="case-meta"><span class="case-org">SkyTeam Airline Alliance · 2025–2026</span> <span class="pillar-tag">Communications &amp; stakeholders</span></p>
+                <h4>Context</h4>
+                <p>InHouse served staff and InTouch supported communications for 18 member airlines.</p>
+                <h4>What I did</h4>
+                <p>Managed content calendars, stakeholder input and approvals in ClickUp. Helped automate approval requests and restructure content workflows.</p>
+                <h4>Result</h4>
+                <p>Improved recurring processes by 25%.</p>
+                <h4>Samples and links</h4>
+                <div class="gallery">
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="images/skyteam/newsletters/InHouse_InTouch_Feb_2025.png" alt="InHouse &amp; InTouch Newsletters - February 2026">
+                        <div class="overlay">
+                            <h4>InHouse &amp; InTouch Newsletters</h4>
+                            <p>February 2026 Edition</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="images/skyteam/newsletters/Newsletter_Screenshot_2.png" alt="Newsletter Content Sample">
+                        <div class="overlay">
+                            <h4>Newsletter Content</h4>
+                            <p>Alliance Updates & Member Communications</p>
+                        </div>
+                    </div>
                 </div>
-                <p>Contributed to Techpanda.nl, a live consumer technology e-commerce website, supporting digital operations, content workflows, and scalable web development. The work connects customer-focused content, WordPress integration, and practical automation.</p>
-                <ul>
-                    <li>Published 10+ consumer technology buying guides and advice articles across four categories (TVs, monitors, gaming and audio).</li>
-                    <li>Used generative AI for ideation, structure and editing, then fact-checked specifications to keep every article accurate and useful.</li>
-                    <li>Supported WordPress publishing, QA checks and documentation for repeatable content workflows.</li>
-                </ul>
+            </article>
 
-                <div class="gallery" style="margin-top: 1.25rem;">
+            <article class="case-study" id="occam-content" data-pillars="content communications" aria-labelledby="occam-content-title">
+                <h3 id="occam-content-title">Content for international clients</h3>
+                <p class="case-meta"><span class="case-org">Occam Komunikasi · 2022–2023</span> <span class="pillar-tag">Content &amp; storytelling</span> <span class="pillar-tag">Communications &amp; stakeholders</span></p>
+                <h4>Context</h4>
+                <p>Managed eight concurrent client projects in Jakarta.</p>
+                <h4>What I did</h4>
+                <p>Wrote 50+ press releases, articles, reports, presentations and social posts. Published work included Allianz, Kearney and NZTE Industry 4.0 material.</p>
+                <h4>Result</h4>
+                <p><span class="placeholder">[RESULT TO CONFIRM]</span></p>
+                <h4>Samples and links</h4>
+                <div class="article-grid">
+                    <!-- Allianz -->
+                    <div class="article-group">
+                        <div class="article-client">Allianz</div>
+                        <a href="pdfs/occam/Allianz_Women_Empowerment.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Women Empowerment</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                        <a href="pdfs/occam/Allianz_Tips_Ramadan.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Tips Ramadan 2022</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                        <a href="pdfs/occam/Allianz_Rainfall_Flood_Risk.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Rainfall and Flood Risk</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                    </div>
+
+                    <!-- Kearney -->
+                    <div class="article-group">
+                        <div class="article-client">Kearney</div>
+                        <a href="pdfs/occam/Kearney_Digital_Health_Applications.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Digital Health Applications</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                        <a href="pdfs/occam/Kearney_Women_Leadership.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Women in Leadership</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                    </div>
+
+                    <!-- NZTE -->
+                    <div class="article-group">
+                        <div class="article-client">NZTE</div>
+                        <a href="pdfs/occam/NZTE_Industry_4_Food_Beverage.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Industry 4.0 for F&B</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                        <a href="pdfs/occam/NZTE_Industry_4_Technology.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Industry 4.0 Technology</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="case-study" id="techpanda-content" data-pillars="content data" aria-labelledby="techpanda-content-title">
+                <h3 id="techpanda-content-title">Consumer technology content</h3>
+                <p class="case-meta"><span class="case-org">Techpanda.nl · 2026–now</span> <span class="pillar-tag">Content &amp; storytelling</span> <span class="pillar-tag">Data &amp; insight</span></p>
+                <h4>Context</h4>
+                <p>Produced 10+ consumer technology buying guides.</p>
+                <h4>What I did</h4>
+                <p>Used keyword research, headings, meta titles and descriptions, internal linking and Google Analytics. Used generative AI for ideation, structure and editing, and fact-checked every claim.</p>
+                <h4>Result</h4>
+                <p><span class="placeholder">[RESULT TO CONFIRM]</span></p>
+                <h4>Samples and links</h4>
+                <div class="gallery">
                     <div class="gallery-item" onclick="openLightbox(this)">
                         <img src="images/techpanda/techpanda-homepage.png" alt="TechPanda e-commerce homepage screenshot">
                         <div class="overlay">
@@ -1505,27 +1746,15 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
+        </div>
+    </section>
 
-            <!-- SkyTeam -->
+    <!-- More Work: samples carried over unchanged until the archive is built -->
+    <section id="more-work">
+        <h2>More work</h2>
+        <div class="experience-grid">
             <div class="experience-card">
-                <h3>Marketing &amp; Communications Intern</h3>
-                <p class="company">SkyTeam Airline Alliance</p>
-                <div class="meta">
-                    <span class="type">Internship</span>
-                    <span class="location">📍 Amstelveen</span>
-                    <span class="date">Oct 2025 – Mar 2026</span>
-                </div>
-                <p>Global airline alliance with 18 member airlines. My work covered internal and external communications, content, stakeholder input and events.</p>
-                <ul>
-                    <li>Wrote and produced internal and external communications, including the InHouse newsletter for staff and the InTouch newsletter for 18 member airlines.</li>
-                    <li>Created LinkedIn, Instagram, email, web and in-flight content for an audience of 500K+.</li>
-                    <li>On my own initiative, analyzed which internal and external communications (B2B and B2C) were and weren't working, and presented recommendations to the team.</li>
-                    <li>Helped automate approval requests and restructure content workflows, improving recurring processes by 25%.</li>
-                    <li>Managed content calendars, timelines, stakeholder input and approvals with HubSpot, Meltwater, Hootsuite and ClickUp.</li>
-                    <li>Briefed venues and vendors and supported communications, logistics and on-site delivery for SkyTeam's 25th anniversary event in Paris and the members' annual meeting at SkyTeam's office.</li>
-                </ul>
-                
                 <!-- In-Flight Articles Gallery -->
                 <h4 style="margin-top: 1.5rem; color: #667eea; font-size: 1.1rem;">📰 In-Flight Articles</h4>
                 <div class="gallery">
@@ -1572,25 +1801,6 @@
                             </div>
                         </div>
                         <div class="phone-notch"></div>
-                    </div>
-                </div>
-
-                <!-- Newsletters Gallery -->
-                <h4 style="margin-top: 2rem; color: #667eea; font-size: 1.1rem;">📧 Newsletters</h4>
-                <div class="gallery" id="skyteam-newsletters">
-                    <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="images/skyteam/newsletters/InHouse_InTouch_Feb_2025.png" alt="InHouse &amp; InTouch Newsletters - February 2026">
-                        <div class="overlay">
-                            <h4>InHouse &amp; InTouch Newsletters</h4>
-                            <p>February 2026 Edition</p>
-                        </div>
-                    </div>
-                    <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="images/skyteam/newsletters/Newsletter_Screenshot_2.png" alt="Newsletter Content Sample">
-                        <div class="overlay">
-                            <h4>Newsletter Content</h4>
-                            <p>Alliance Updates & Member Communications</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1649,80 +1859,9 @@
                 </div>
             </div>
 
-            <!-- Occam Komunikasi -->
             <div class="experience-card">
-                <h3>Public Relations Coordinator</h3>
-                <p class="company">Occam Komunikasi</p>
-                <div class="meta">
-                    <span class="type">Full-time</span>
-                    <span class="location">📍 Jakarta</span>
-                    <span class="date">Jan 2022 – Mar 2023</span>
-                </div>
-                <p>Jakarta-based public relations and communications agency. This experience strengthened my ability to manage multiple content streams, stakeholders, approvals, and deadlines at once.</p>
-                <ul>
-                    <li>Managed 8 concurrent client projects, coordinating deadlines, approvals, research and deliverables.</li>
-                    <li>Wrote 50+ press releases, articles, reports, presentations and social copy for technology, finance, healthcare and lifestyle clients.</li>
-                    <li>Coordinated events, including an employee COVID-19 vaccination drive for Traveloka, Kearney's Empowering Women event and the IPOT platform launch.</li>
-                </ul>
-                
-                <!-- Gallery for Occam -->
-                <div class="gallery">
-                    <!-- 
-                    ADD OCCAM IMAGES HERE:
-                    Copy the gallery-item block from SkyTeam above
-                    Update paths to: images/occam/your-filename.jpg
-                    Create folder: images/occam/
-                    -->
-                </div>
-
-                <!-- Published Articles -->
-                <div class="occam-articles">
-                    <h4 style="color: #667eea; font-size: 1.1rem; margin: 1.5rem 0 1rem;">📰 Published Articles</h4>
-                    <div class="article-grid">
-                        <!-- Allianz -->
-                        <div class="article-group">
-                            <div class="article-client">Allianz</div>
-                            <a href="pdfs/occam/Allianz_Women_Empowerment.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Women Empowerment</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                            <a href="pdfs/occam/Allianz_Tips_Ramadan.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Tips Ramadan 2022</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                            <a href="pdfs/occam/Allianz_Rainfall_Flood_Risk.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Rainfall and Flood Risk</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                        </div>
-
-                        <!-- Kearney -->
-                        <div class="article-group">
-                            <div class="article-client">Kearney</div>
-                            <a href="pdfs/occam/Kearney_Digital_Health_Applications.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Digital Health Applications</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                            <a href="pdfs/occam/Kearney_Women_Leadership.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Women in Leadership</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                        </div>
-
-                        <!-- NZTE -->
-                        <div class="article-group">
-                            <div class="article-client">NZTE</div>
-                            <a href="pdfs/occam/NZTE_Industry_4_Food_Beverage.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Industry 4.0 for F&B</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                            <a href="pdfs/occam/NZTE_Industry_4_Technology.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Industry 4.0 Technology</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                        </div>
-
-                        <!-- Zumba -->
+                <div class="article-grid">
+                    <!-- Zumba -->
                         <div class="article-group">
                             <div class="article-client">Zumba</div>
                             <a href="pdfs/occam/Zumba_Step_Into_Happy.pdf" target="_blank" class="article-link">
@@ -1734,7 +1873,6 @@
                                 <span class="article-btn">View Article →</span>
                             </a>
                         </div>
-                    </div>
                 </div>
 
                 <!-- Events Gallery -->
@@ -1768,7 +1906,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
