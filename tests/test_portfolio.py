@@ -426,5 +426,182 @@ class FilterBehaviourContractTests(PortfolioTestCase):
         self.assertIn("scroll-behavior: smooth", self.source)
 
 
+# Every local src/poster value and PDF href on the page at commit 5151669.
+BASELINE_REFS = [
+    "images/profile.jpg",
+    "images/priscilla-intro-poster.jpg",
+    "videos/priscilla-intro.mp4",
+    "images/techpanda/techpanda-homepage.png",
+    "images/techpanda/techpanda-advice.png",
+    "images/skyteam/inflight/skyteam_article_jan_2026.jpg",
+    "images/skyteam/instagram/social_1.png",
+    "images/skyteam/instagram/social_2.png",
+    "images/skyteam/instagram/social_3.png",
+    "images/skyteam/newsletters/InHouse_InTouch_Feb_2025.png",
+    "images/skyteam/newsletters/Newsletter_Screenshot_2.png",
+    "images/jajanan/jajanan_post_1.jpg",
+    "images/jajanan/jajanan_post_2.jpg",
+    "images/jajanan/jajanan_post_3.jpg",
+    "pdfs/occam/Allianz_Women_Empowerment.pdf",
+    "pdfs/occam/Allianz_Tips_Ramadan.pdf",
+    "pdfs/occam/Allianz_Rainfall_Flood_Risk.pdf",
+    "pdfs/occam/Kearney_Digital_Health_Applications.pdf",
+    "pdfs/occam/Kearney_Women_Leadership.pdf",
+    "pdfs/occam/NZTE_Industry_4_Food_Beverage.pdf",
+    "pdfs/occam/NZTE_Industry_4_Technology.pdf",
+    "pdfs/occam/Zumba_Step_Into_Happy.pdf",
+    "pdfs/occam/Zumba_20th_Anniversary.pdf",
+    "images/occam/events/traveloka_vaccination.jpg",
+    "images/occam/events/kearney_women_event.jpg",
+    "images/occam/events/ipot_launch_event.jpg",
+    "images/thesis/thesis-abstract.png",
+    "images/thesis/spacex-wordcloud.png",
+    "images/thesis/nasa-wordcloud.png",
+]
+
+# External and contact targets present at commit 5151669.
+BASELINE_EXTERNAL = [
+    "https://priscillatells.com",
+    "mailto:priscillapuspita11@gmail.com",
+    "tel:+31616266402",
+    "https://linkedin.com/in/priscillapuspita",
+]
+
+
+class PreservationTests(PortfolioTestCase):
+    def test_every_baseline_reference_appears_exactly_once(self):
+        refs = local_refs(self.body)
+        self.assertEqual(sorted(refs), sorted(BASELINE_REFS))
+
+    def test_every_local_reference_resolves(self):
+        for element in self.doc.iter():
+            for attr in ("src", "href", "poster"):
+                value = element.attrs.get(attr)
+                if not value or value.startswith(("#", "http:", "https:", "mailto:", "tel:", "data:")):
+                    continue
+                with self.subTest(ref=value):
+                    self.assertTrue((ROOT / value).is_file(), f"{value} does not exist")
+
+    def test_external_targets_preserved(self):
+        hrefs = [a.attrs.get("href") for a in self.body.find_all("a")]
+        for target in BASELINE_EXTERNAL:
+            with self.subTest(target=target):
+                self.assertEqual(hrefs.count(target), 1)
+
+    def test_in_page_links_resolve_to_visible_sections(self):
+        for a in self.body.find_all("a"):
+            href = a.attrs.get("href", "")
+            if href.startswith("#") and len(href) > 1:
+                with self.subTest(href=href):
+                    target = self.doc.by_id(href[1:])
+                    self.assertIsNotNone(target)
+                    self.assertFalse(target.is_hidden())
+
+    def test_full_section_order(self):
+        order = [node.attrs.get("id") or node.attrs.get("class") for node in self.body.find_all("section")]
+        self.assertEqual(order, [
+            "hero", "intro-video-section", "headline-numbers", "how-i-work", "selected-work",
+            "more-work", "education", "skills", "testimonials", "contact",
+        ])
+
+
+class ArchiveTests(PortfolioTestCase):
+    def archive(self):
+        return self.section("more-work")
+
+    def test_archive_samples(self):
+        self.assertEqual(sorted(local_refs(self.archive())), sorted([
+            "images/skyteam/inflight/skyteam_article_jan_2026.jpg",
+            "images/skyteam/instagram/social_1.png",
+            "images/skyteam/instagram/social_2.png",
+            "images/skyteam/instagram/social_3.png",
+            "images/jajanan/jajanan_post_1.jpg",
+            "images/jajanan/jajanan_post_2.jpg",
+            "images/jajanan/jajanan_post_3.jpg",
+            "pdfs/occam/Zumba_Step_Into_Happy.pdf",
+            "pdfs/occam/Zumba_20th_Anniversary.pdf",
+            "images/occam/events/traveloka_vaccination.jpg",
+            "images/occam/events/kearney_women_event.jpg",
+            "images/occam/events/ipot_launch_event.jpg",
+        ]))
+
+    def test_archive_captions_and_links(self):
+        text = self.archive().visible_text()
+        for caption in [
+            "January 2026 Edition", "Menu Showcase", "Grand Opening", "Opening Promo",
+            "Step into Happy Platform", "20th Anniversary", "Traveloka COVID-19 Vaccination Initiative",
+            "Empowering Women by Kearney", "IPOT Platform Launch",
+        ]:
+            with self.subTest(caption=caption):
+                self.assertIn(caption, text)
+        self.assertIsNotNone(self.archive().find("a", href="https://priscillatells.com"))
+
+    def test_archive_has_no_role_narratives(self):
+        self.assertFalse(self.archive().find_all("ul"))
+        self.assertEqual(len(self.archive().with_class("archive-card")), 4)
+
+
+class ProfileSectionTests(PortfolioTestCase):
+    def test_ma_card_preserves_thesis_evidence(self):
+        cards = self.section("education").with_class("education-card")
+        self.assertEqual(len(cards), 2)
+        ma = cards[0]
+        self.assertEqual(ma.find("h3").text(), "MA Media Studies – Datafication and Digital Literacy")
+        text = ma.visible_text()
+        for fact in ["University of Groningen", "2023–2026", "Overall grade: 8.1",
+                     "NASA and SpaceX Science Communication on Instagram", "100 Instagram posts",
+                     "195.6", "14.1"]:
+            with self.subTest(fact=fact):
+                self.assertIn(fact, text)
+        self.assertEqual(sorted(local_refs(ma)), [
+            "images/thesis/nasa-wordcloud.png",
+            "images/thesis/spacex-wordcloud.png",
+            "images/thesis/thesis-abstract.png",
+        ])
+
+    def test_ba_card_is_fact_only(self):
+        ba = self.section("education").with_class("education-card")[1]
+        self.assertEqual(
+            [node.text() for node in ba.children if isinstance(node, Node)],
+            ["BA International Relations", "Parahyangan Catholic University", "2016–2020"],
+        )
+
+    def test_single_skills_section(self):
+        headings = [h.text() for h in self.body.find_all("h2") if "skill" in h.text().lower()]
+        self.assertEqual(headings, ["Skills and tools"])
+        self.assertIsNone(self.doc.by_id("expertise"))
+        self.assertIsNone(self.doc.by_id("projects"))
+
+    def test_skills_are_merged_without_duplicates(self):
+        items = [li.text() for li in self.section("skills").find_all("li")]
+        lowered = [item.lower() for item in items]
+        self.assertEqual(len(lowered), len(set(lowered)), "duplicate skill entries")
+        for tool in ["HubSpot", "Meltwater", "Google Analytics", "Premiere Pro", "CapCut", "Canva",
+                     "Photoshop", "ClickUp", "Hootsuite", "WordPress", "Notion", "ChatGPT", "Codex",
+                     "Claude", "RStudio", "Microsoft Office", "Instagram", "TikTok", "LinkedIn"]:
+            with self.subTest(tool=tool):
+                self.assertEqual(sum(tool in item for item in items), 1)
+
+    def test_testimonials_hidden_placeholders(self):
+        section = self.section("testimonials")
+        self.assertIn("hidden", section.attrs)
+        figures = section.find_all("figure")
+        self.assertEqual(
+            [(f.find("blockquote").text(), f.find("figcaption").text()) for f in figures],
+            [("[QUOTE]", "[NAME, ROLE, ORGANISATION]")] * 2,
+        )
+        self.assertFalse(self.body.find_all("a", href="#testimonials"))
+        self.assertNotIn("[QUOTE]", self.body.visible_text())
+
+    def test_contact_unchanged(self):
+        contact = self.section("contact")
+        self.assertEqual(contact.find("h2").text(), "Let's Connect")
+        text = contact.visible_text()
+        for value in ["Let's work together.", "Lelystad, NL", "priscillapuspita11@gmail.com",
+                      "+31 616 266402", "linkedin.com/in/priscillapuspita"]:
+            with self.subTest(value=value):
+                self.assertIn(value, text)
+
+
 if __name__ == "__main__":
     unittest.main()

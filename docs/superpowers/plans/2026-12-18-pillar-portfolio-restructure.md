@@ -195,7 +195,7 @@ git commit -m "Add accessible portfolio filtering"
 - Consumes: Evidence moved into full case studies in Task 2.
 - Produces: compact archive, two education cards, one skills/tools section, hidden testimonials and preserved contact section.
 
-- [ ] **Step 1: Add failing archive and preservation tests**
+- [x] **Step 1: Add failing archive and preservation tests**
 
 Capture the pre-restructure multiset of all current local `src` values and PDF `href` values in test fixtures. Assert after restructuring:
 
@@ -209,35 +209,35 @@ Capture the pre-restructure multiset of all current local `src` values and PDF `
 - testimonial section contains two placeholder pairs and has `hidden`;
 - existing contact values and targets remain unchanged.
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: FAIL on the missing archive, BA card, consolidated skills section and testimonials.
 
-- [ ] **Step 3: Add the More Work archive**
+- [x] **Step 3: Add the More Work archive**
 
 Create compact cards for the remaining SkyTeam, Jajanan and Occam evidence plus priscillatells.com. Preserve captions and direct links. Avoid long role narratives.
 
-- [ ] **Step 4: Consolidate Education and Skills & Tools**
+- [x] **Step 4: Consolidate Education and Skills & Tools**
 
 Keep the MA evidence and quantitative findings, add the fact-only BA card, merge the two existing skills sections and remove duplicate visible skill content.
 
-- [ ] **Step 5: Add hidden testimonials and preserve Contact**
+- [x] **Step 5: Add hidden testimonials and preserve Contact**
 
 Insert two placeholder quote/name pairs inside `<section id="testimonials" hidden>`. Keep the current contact copy and links unchanged.
 
-- [ ] **Step 6: Add archive and consolidated-section responsive styles**
+- [x] **Step 6: Add archive and consolidated-section responsive styles**
 
 Use existing card treatments. Ensure grids collapse cleanly and long PDF titles wrap.
 
-- [ ] **Step 7: Run tests and verify GREEN**
+- [x] **Step 7: Run tests and verify GREEN**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: PASS for all content and preservation checks.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add index.html tests/test_portfolio.py

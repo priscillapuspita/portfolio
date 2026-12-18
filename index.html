@@ -656,11 +656,6 @@
             }
         }
 
-        /* Skills Section */
-        #skills {
-            background: white;
-        }
-
         .intro-video-section {
             background: #f8f9fa;
             padding: 5rem 2rem;
@@ -851,47 +846,19 @@
             color: #667eea;
         }
 
-        .skill-category ul {
+        .skill-chips {
             list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        .skill-category li {
-            padding: 0.25rem 0;
-            color: #555;
-            position: relative;
-            padding-left: 1.5rem;
-        }
-
-        .skill-category li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #667eea;
-            font-weight: bold;
-        }
-
-        .languages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .language-item {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .language-item .lang {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .language-item .level {
-            color: #667eea;
+        .skill-chips li {
+            background: white;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
             font-size: 0.9rem;
+            color: #333;
         }
 
         /* Education Section */
@@ -937,6 +904,173 @@
             font-weight: 600;
             color: #6366f1;
             font-size: 0.85rem;
+        }
+
+        .thesis-text {
+            margin-top: 0.75rem;
+        }
+
+        .thesis-method {
+            margin-top: 1.5rem;
+            border-top: 1px solid #c7d2fe;
+            padding-top: 1rem;
+        }
+
+        .education-card .thesis-method .thesis-label {
+            font-size: 0.9rem;
+        }
+
+        .thesis-method .thesis-text {
+            margin-bottom: 1rem;
+        }
+
+        .thesis-keywords {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .thesis-keywords li {
+            background: #6366f1;
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .thesis-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .thesis-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .thesis-image:hover {
+            transform: scale(1.02);
+        }
+
+        .thesis-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* More Work */
+        .archive-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .archive-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .archive-card h3 {
+            font-size: 1.25rem;
+            color: #667eea;
+            margin-bottom: 0.25rem;
+        }
+
+        .archive-card h3 a {
+            color: inherit;
+        }
+
+        .archive-meta {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .archive-card p {
+            color: #555;
+        }
+
+        .archive-card .gallery {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .archive-card .instagram-gallery,
+        .event-grid {
+            margin-top: 1.5rem;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .event-item {
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .event-item img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-item figcaption {
+            padding: 0.75rem;
+        }
+
+        .event-title {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .event-desc {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* Testimonials (hidden until real quotes exist) */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .testimonial figcaption {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #667eea;
         }
 
         /* Contact Section */
@@ -1164,41 +1298,6 @@
                 margin-bottom: 1.25rem;
             }
 
-            #skills {
-                padding: 3.25rem 1.15rem !important;
-            }
-
-            #skills > div {
-                max-width: 17.5rem !important;
-                margin-left: auto !important;
-                margin-right: auto !important;
-            }
-
-            #skills h2 {
-                font-size: 2rem !important;
-                text-align: left;
-            }
-
-            #skills p {
-                font-size: 1rem !important;
-                max-width: 100%;
-            }
-
-            #skills div[style*="display: flex"] {
-                gap: 0.55rem !important;
-                width: 100% !important;
-                max-width: 17.5rem !important;
-                overflow: hidden;
-            }
-
-            #skills span {
-                max-width: 100%;
-                overflow-wrap: anywhere;
-                white-space: normal;
-                padding: 0.5rem 0.8rem !important;
-                font-size: 0.88rem !important;
-            }
-
             .intro-video-section {
                 padding: 3.25rem 1.15rem;
             }
@@ -1351,8 +1450,15 @@
                 max-width: 100%;
             }
 
-            .gallery-grid {
-                grid-template-columns: 1fr !important;
+            .event-grid,
+            .archive-card .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .archive-card {
+                padding: 1.25rem;
+                border-radius: 12px;
+                min-width: 0;
             }
 
             .instagram-gallery {
@@ -1369,7 +1475,6 @@
 
             .article-grid,
             .skills-grid,
-            .languages-grid,
             .thesis-gallery {
                 grid-template-columns: 1fr !important;
             }
@@ -1386,7 +1491,7 @@
             }
 
             .thesis-keywords {
-                gap: 0.4rem !important;
+                gap: 0.4rem;
             }
 
             .contact-item {
@@ -1488,6 +1593,7 @@
             <a href="#" class="logo">Priscilla Puspita</a>
             <div>
                 <a href="#selected-work">Work</a>
+                <a href="#more-work">More work</a>
                 <a href="#education">Education</a>
                 <a href="#skills">Skills</a>
                 <a href="#contact">Contact</a>
@@ -1567,39 +1673,6 @@
             </li>
         </ol>
         <p class="method-proof">For my MA thesis, I analysed 100 NASA and SpaceX Instagram posts in RStudio: NASA averaged 195.6 words per caption to tell stories, SpaceX 14.1 to show performance.</p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" style="padding: 5rem 2rem; background: #fff;">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #0a0a0a;">Tools & Skills</h2>
-            <p style="color: #666; font-size: 1.1rem; margin-bottom: 2rem;">Tools and working methods I use for digital marketing, content workflows, analytics, and growth-focused communication</p>
-            
-            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">HubSpot</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Meltwater</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Google Analytics</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Premiere Pro</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">CapCut</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Canva</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Photoshop</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">ClickUp</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Hootsuite</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">WordPress</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">WP Operations</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Campaign Testing</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Growth Planning</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Notion</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Workflow Automation</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">ChatGPT</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Codex</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Claude</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Event Coordination</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">RStudio</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Data Visualization</span>
-                <span style="background: #f0f0f0; padding: 0.6rem 1.2rem; border-radius: 20px; font-size: 0.95rem; color: #333;">Microsoft Office</span>
-            </div>
-        </div>
     </section>
 
     <!-- Selected Work -->
@@ -1757,13 +1830,15 @@
         </div>
     </section>
 
-    <!-- More Work: samples carried over unchanged until the archive is built -->
-    <section id="more-work">
-        <h2>More work</h2>
-        <div class="experience-grid">
-            <div class="experience-card">
-                <!-- In-Flight Articles Gallery -->
-                <h4 style="margin-top: 1.5rem; color: #667eea; font-size: 1.1rem;">📰 In-Flight Articles</h4>
+    <!-- More Work -->
+    <section id="more-work" aria-labelledby="more-work-title">
+        <h2 id="more-work-title">More work</h2>
+        <p class="section-subtitle">Further samples, grouped by organisation.</p>
+
+        <div class="archive-grid">
+            <article class="archive-card">
+                <h3>SkyTeam Airline Alliance</h3>
+                <p class="archive-meta">In-flight article and Instagram posts · 2025–2026</p>
                 <div class="gallery">
                     <div class="gallery-item" onclick="openLightbox(this)">
                         <img src="images/skyteam/inflight/skyteam_article_jan_2026.jpg" alt="SkyTeam In-Flight Article - January 2026">
@@ -1773,10 +1848,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Instagram Gallery -->
-                <h4 style="margin-top: 2rem; color: #667eea; font-size: 1.1rem;">📱 Instagram Content</h4>
-                <div class="gallery instagram-gallery" id="skyteam-instagram">
+                <div class="instagram-gallery">
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_1.png" alt="SkyTeam Instagram Post 1">
@@ -1787,7 +1859,6 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_2.png" alt="SkyTeam Instagram Post 2">
@@ -1798,7 +1869,6 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_3.png" alt="SkyTeam Instagram Post 3">
@@ -1810,38 +1880,23 @@
                         <div class="phone-notch"></div>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <!-- Jajanan -->
-            <div class="experience-card">
-                <h3>Brand & Social Media Lead</h3>
-                <p class="company">Jajanan</p>
-                <div class="meta">
-                    <span class="type">Volunteer</span>
-                    <span class="location">📍 Groningen</span>
-                    <span class="date">Apr 2025 – Jul 2025</span>
-                </div>
-                <p>Led the development of the brand's visual identity and social media presence for this Indonesian restaurant's launch from pop-up to permanent location.</p>
-                <ul>
-                    <li><strong>Launch content system:</strong> Built a clear visual direction and content plan for Instagram posts and stories ahead of opening</li>
-                    <li><strong>Creative production:</strong> Produced plug-and-play content assets, captions, and campaign visuals for food, launch updates, and promotions</li>
-                    <li><strong>Audience activation:</strong> Supported a successful opening day by making the brand easier to discover, understand, and engage with online</li>
-                </ul>
-
-                <!-- Instagram Gallery -->
-                <h4 style="margin-top: 1.5rem; color: #667eea; font-size: 1.1rem;">📱 Instagram Content</h4>
-                <div class="instagram-gallery" style="margin-top: 1rem;">
+            <article class="archive-card">
+                <h3>Jajanan</h3>
+                <p class="archive-meta">Brand and social media lead (volunteer) · Groningen · Apr–Jul 2025</p>
+                <p>Launch content for an Indonesian restaurant moving from pop-up to a permanent location.</p>
+                <div class="instagram-gallery">
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_1.jpg" alt="Jajanan Menu Showcase">
                             <div class="overlay">
                                 <h4>Menu Showcase</h4>
-                                <p>Food photography & design</p>
+                                <p>Food photography &amp; design</p>
                             </div>
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_2.jpg" alt="Jajanan Grand Opening">
@@ -1852,7 +1907,6 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-
                     <div class="phone-frame" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_3.jpg" alt="Jajanan Promotion">
@@ -1864,198 +1918,188 @@
                         <div class="phone-notch"></div>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="experience-card">
+            <article class="archive-card">
+                <h3>Occam Komunikasi</h3>
+                <p class="archive-meta">Zumba articles and event coordination · Jakarta · 2022–2023</p>
                 <div class="article-grid">
-                    <!-- Zumba -->
-                        <div class="article-group">
-                            <div class="article-client">Zumba</div>
-                            <a href="pdfs/occam/Zumba_Step_Into_Happy.pdf" target="_blank" class="article-link">
-                                <span class="article-title">Step into Happy Platform</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                            <a href="pdfs/occam/Zumba_20th_Anniversary.pdf" target="_blank" class="article-link">
-                                <span class="article-title">20th Anniversary</span>
-                                <span class="article-btn">View Article →</span>
-                            </a>
-                        </div>
-                </div>
-
-                <!-- Events Gallery -->
-                <div class="events-gallery" style="margin-top: 2rem;">
-                    <h4 style="color: #667eea; font-size: 1.1rem; margin-bottom: 1rem;">🎪 Events & Activations</h4>
-                    <p style="color: #666; margin-bottom: 1rem; font-size: 0.95rem;">Event coordination and on-site execution for major brand launches and corporate initiatives.</p>
-                    <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
-                        <div class="gallery-item" onclick="openLightbox(this)" style="cursor: pointer; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)';">
-                            <img src="images/occam/events/traveloka_vaccination.jpg" alt="Traveloka COVID-19 Vaccination Initiative" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 0.75rem; background: #fff;">
-                                <p style="font-weight: 600; font-size: 0.9rem; color: #333;">Traveloka COVID-19 Vaccination Initiative</p>
-                                <p style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Employee vaccination drive coordination</p>
-                            </div>
-                        </div>
-
-                        <div class="gallery-item" onclick="openLightbox(this)" style="cursor: pointer; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)';">
-                            <img src="images/occam/events/kearney_women_event.jpg" alt="Kearney Empowering Women Event" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 0.75rem; background: #fff;">
-                                <p style="font-weight: 600; font-size: 0.9rem; color: #333;">Empowering Women by Kearney</p>
-                                <p style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Corporate women's leadership event</p>
-                            </div>
-                        </div>
-
-                        <div class="gallery-item" onclick="openLightbox(this)" style="cursor: pointer; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)';">
-                            <img src="images/occam/events/ipot_launch_event.jpg" alt="IPOT Virtual Trading Launch" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 0.75rem; background: #fff;">
-                                <p style="font-weight: 600; font-size: 0.9rem; color: #333;">IPOT Platform Launch</p>
-                                <p style="font-size: 0.8rem; color: #666; margin-top: 0.25rem;">Virtual trading app launch event</p>
-                            </div>
-                        </div>
+                    <div class="article-group">
+                        <div class="article-client">Zumba</div>
+                        <a href="pdfs/occam/Zumba_Step_Into_Happy.pdf" target="_blank" class="article-link">
+                            <span class="article-title">Step into Happy Platform</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
+                        <a href="pdfs/occam/Zumba_20th_Anniversary.pdf" target="_blank" class="article-link">
+                            <span class="article-title">20th Anniversary</span>
+                            <span class="article-btn">View Article →</span>
+                        </a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+                <div class="event-grid">
+                    <figure class="event-item" onclick="openLightbox(this)">
+                        <img src="images/occam/events/traveloka_vaccination.jpg" alt="Traveloka COVID-19 Vaccination Initiative">
+                        <figcaption>
+                            <span class="event-title">Traveloka COVID-19 Vaccination Initiative</span>
+                            <span class="event-desc">Employee vaccination drive coordination</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="event-item" onclick="openLightbox(this)">
+                        <img src="images/occam/events/kearney_women_event.jpg" alt="Kearney Empowering Women Event">
+                        <figcaption>
+                            <span class="event-title">Empowering Women by Kearney</span>
+                            <span class="event-desc">Corporate women's leadership event</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="event-item" onclick="openLightbox(this)">
+                        <img src="images/occam/events/ipot_launch_event.jpg" alt="IPOT Virtual Trading Launch">
+                        <figcaption>
+                            <span class="event-title">IPOT Platform Launch</span>
+                            <span class="event-desc">Virtual trading app launch event</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </article>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="experience-grid">
-            <div class="experience-card">
+            <article class="archive-card">
                 <h3><a href="https://priscillatells.com" target="_blank">priscillatells.com</a></h3>
-                <p>priscillatells.com – an editorial website I built from concept to publication with WordPress and generative AI tools.</p>
-            </div>
+                <p>An editorial website I built from concept to publication with WordPress and generative AI tools.</p>
+            </article>
         </div>
     </section>
 
     <!-- Education Section -->
-    <section id="education">
-        <h2>Education</h2>
+    <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
         <div class="education-grid">
             <div class="education-card">
-                <h3>MA Datafication and Digital Literacy</h3>
+                <h3>MA Media Studies – Datafication and Digital Literacy</h3>
                 <p class="school">University of Groningen</p>
                 <p class="date">2023–2026 | Graduated</p>
-                <p>Overall grade: 8.1. Focus on digital platforms, audience behavior, data-driven communication, and how people understand information online.</p>
+                <p>Overall grade: 8.1. Focus on digital platforms, audience behaviour, data-driven communication, and how people understand information online.</p>
                 <div class="thesis">
                     <span class="thesis-label">THESIS: NASA and SpaceX Science Communication on Instagram</span>
-                    <p style="margin-top: 0.75rem;">Examined how NASA and SpaceX use Instagram content strategies to communicate scientific knowledge, shape public perception, and build engagement around complex topics.</p>
-                    
-                    <div style="margin-top: 1.5rem; border-top: 1px solid #c7d2fe; padding-top: 1rem;">
-                        <span class="thesis-label" style="font-size: 0.9rem;">DATA ANALYSIS & METHODOLOGY</span>
-                        <p style="margin-top: 0.75rem; margin-bottom: 1rem;">Conducted qualitative thematic analysis of 100 Instagram posts from NASA and SpaceX. Applied word cloud visualization and descriptive statistics in RStudio to analyze caption language, frequency, and communication strategies. NASA averaged 195.6 words/caption (storytelling-focused), while SpaceX averaged 14.1 words/caption (performance-oriented).</p>
-                        
-                        <div class="thesis-keywords" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">data visualization</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">RStudio</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">science communication</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">aerospace</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">content analysis</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">NASA</span>
-                            <span style="background: #6366f1; color: white; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem;">SpaceX</span>
-                        </div>
-                        
-                        <div class="thesis-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-                            <div class="thesis-image" style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.3s;" onclick="openLightbox('images/thesis/thesis-abstract.png')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                                <img src="images/thesis/thesis-abstract.png" alt="Thesis Abstract" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                    <p class="thesis-text">Examined how NASA and SpaceX use Instagram content strategies to communicate scientific knowledge, shape public perception, and build engagement around complex topics.</p>
+
+                    <div class="thesis-method">
+                        <span class="thesis-label">DATA ANALYSIS &amp; METHODOLOGY</span>
+                        <p class="thesis-text">Conducted qualitative thematic analysis of 100 Instagram posts from NASA and SpaceX. Applied word cloud visualisation and descriptive statistics in RStudio to analyse caption language, frequency, and communication strategies. NASA averaged 195.6 words/caption (storytelling-focused), while SpaceX averaged 14.1 words/caption (performance-oriented).</p>
+
+                        <ul class="thesis-keywords">
+                            <li>data visualisation</li>
+                            <li>RStudio</li>
+                            <li>science communication</li>
+                            <li>aerospace</li>
+                            <li>content analysis</li>
+                            <li>NASA</li>
+                            <li>SpaceX</li>
+                        </ul>
+
+                        <div class="thesis-gallery">
+                            <div class="thesis-image" onclick="openLightbox(this)">
+                                <img src="images/thesis/thesis-abstract.png" alt="Thesis Abstract">
                             </div>
-                            
-                            <div class="thesis-image" style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.3s;" onclick="openLightbox('images/thesis/spacex-wordcloud.png')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                                <img src="images/thesis/spacex-wordcloud.png" alt="SpaceX Word Cloud Analysis" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                            <div class="thesis-image" onclick="openLightbox(this)">
+                                <img src="images/thesis/spacex-wordcloud.png" alt="SpaceX Word Cloud Analysis">
                             </div>
-                            
-                            <div class="thesis-image" style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.3s;" onclick="openLightbox('images/thesis/nasa-wordcloud.png')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                                <img src="images/thesis/nasa-wordcloud.png" alt="NASA Word Cloud Analysis" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                            <div class="thesis-image" onclick="openLightbox(this)">
+                                <img src="images/thesis/nasa-wordcloud.png" alt="NASA Word Cloud Analysis">
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="education-card">
+                <h3>BA International Relations</h3>
+                <p class="school">Parahyangan Catholic University</p>
+                <p class="date">2016–2020</p>
+            </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="expertise">
-        <h2>Additional Skills & Languages</h2>
-        
-        <div class="skills-container">
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Digital Marketing Operations</h3>
-                    <ul>
-                        <li>WordPress content management</li>
-                        <li>Page structure and publishing workflows</li>
-                        <li>QA checklists and documentation</li>
-                        <li>Multi-workstream coordination</li>
-                        <li>Microsoft Office</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Growth Analytics</h3>
-                    <ul>
-                        <li>Google Analytics</li>
-                        <li>Campaign testing concepts</li>
-                        <li>Hypothesis development</li>
-                        <li>Audience-focused copy</li>
-                        <li>RStudio and data visualization</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Platforms & Planning</h3>
-                    <ul>
-                        <li>WordPress</li>
-                        <li>HubSpot</li>
-                        <li>ClickUp</li>
-                        <li>Hootsuite</li>
-                        <li>Notion</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>AI & Workflow Automation</h3>
-                    <ul>
-                        <li>ChatGPT</li>
-                        <li>Codex</li>
-                        <li>Claude</li>
-                        <li>AI-assisted content generation</li>
-                        <li>Repeatable web development tasks</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Creative Production</h3>
-                    <ul>
-                        <li>Canva</li>
-                        <li>Photoshop</li>
-                        <li>CapCut</li>
-                        <li>Premiere Pro</li>
-                        <li>Instagram, TikTok, LinkedIn</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Collaboration</h3>
-                    <ul>
-                        <li>Stakeholder management</li>
-                        <li>Agency/vendor coordination</li>
-                        <li>Attention to detail</li>
-                        <li>Problem-solving</li>
-                        <li>Prioritization</li>
-                    </ul>
-                </div>
+    <!-- Skills and Tools -->
+    <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills and tools</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Content and publishing</h3>
+                <ul class="skill-chips">
+                    <li>WordPress content management and operations</li>
+                    <li>Page structure and publishing workflows</li>
+                    <li>QA checklists and documentation</li>
+                    <li>Audience-focused copy</li>
+                    <li>Instagram, TikTok and LinkedIn</li>
+                </ul>
             </div>
+            <div class="skill-category">
+                <h3>Communications and planning</h3>
+                <ul class="skill-chips">
+                    <li>HubSpot</li>
+                    <li>Meltwater</li>
+                    <li>Hootsuite</li>
+                    <li>ClickUp</li>
+                    <li>Notion</li>
+                    <li>Microsoft Office</li>
+                    <li>Stakeholder management</li>
+                    <li>Agency and vendor coordination</li>
+                    <li>Event coordination</li>
+                    <li>Multi-workstream coordination</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Data and insight</h3>
+                <ul class="skill-chips">
+                    <li>Google Analytics</li>
+                    <li>RStudio</li>
+                    <li>Data visualisation</li>
+                    <li>Campaign testing</li>
+                    <li>Hypothesis development</li>
+                    <li>Growth planning</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Creative production</h3>
+                <ul class="skill-chips">
+                    <li>Canva</li>
+                    <li>Photoshop</li>
+                    <li>CapCut</li>
+                    <li>Premiere Pro</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>AI and workflow automation</h3>
+                <ul class="skill-chips">
+                    <li>ChatGPT</li>
+                    <li>Claude</li>
+                    <li>Codex</li>
+                    <li>Workflow automation</li>
+                    <li>AI-assisted content generation</li>
+                    <li>Repeatable web development tasks</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Ways of working</h3>
+                <ul class="skill-chips">
+                    <li>Attention to detail</li>
+                    <li>Problem-solving</li>
+                    <li>Prioritisation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-            <h3 style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem;">Languages</h3>
-            <div class="languages-grid">
-                <div class="language-item">
-                    <div class="lang">English</div>
-                    <div class="level">Fluent (full professional proficiency)</div>
-                </div>
-                <div class="language-item">
-                    <div class="lang">Indonesian</div>
-                    <div class="level">Native</div>
-                </div>
-                <div class="language-item">
-                    <div class="lang">Dutch</div>
-                    <div class="level">A2–B1, actively improving</div>
-                </div>
-            </div>
+    <!-- Testimonials: hidden until real quotes replace the placeholders -->
+    <section id="testimonials" aria-labelledby="testimonials-title" hidden>
+        <h2 id="testimonials-title">What colleagues say</h2>
+        <div class="testimonial-grid">
+            <figure class="testimonial">
+                <blockquote>[QUOTE]</blockquote>
+                <figcaption>[NAME, ROLE, ORGANISATION]</figcaption>
+            </figure>
+            <figure class="testimonial">
+                <blockquote>[QUOTE]</blockquote>
+                <figcaption>[NAME, ROLE, ORGANISATION]</figcaption>
+            </figure>
         </div>
     </section>
 
