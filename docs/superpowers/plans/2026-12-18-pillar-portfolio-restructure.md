@@ -142,7 +142,7 @@ git commit -m "Add pillar-based case studies"
 - Consumes: Buttons with `data-filter` and cards with `data-pillars` from Task 2.
 - Produces: `applyCaseStudyFilter(filter)` and hash-aware filter restoration.
 
-- [ ] **Step 1: Add failing interaction-contract tests**
+- [x] **Step 1: Add failing interaction-contract tests**
 
 Assert source-level contracts for:
 
@@ -154,31 +154,31 @@ Assert source-level contracts for:
 - hash handling that reveals a matching case study before scrolling/focusing it;
 - filter buttons are native `<button type="button">` controls.
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: FAIL because filter behaviour is absent.
 
-- [ ] **Step 3: Implement `applyCaseStudyFilter(filter)`**
+- [x] **Step 3: Implement `applyCaseStudyFilter(filter)`**
 
 Normalise the requested value against the four allowed pillar slugs plus `all`. Show matching cards, hide the rest, update `aria-pressed`, and default unknown values to `all`.
 
-- [ ] **Step 4: Implement hash-aware behaviour**
+- [x] **Step 4: Implement hash-aware behaviour**
 
 On initial load and `hashchange`, if the hash targets a case study, activate `all`, reveal the card, and move focus only when navigation originated from a user action so normal page loading remains non-disruptive.
 
-- [ ] **Step 5: Run tests and verify GREEN**
+- [x] **Step 5: Run tests and verify GREEN**
 
 Run: `python3 -m unittest tests.test_portfolio -v`
 
 Expected: PASS.
 
-- [ ] **Step 6: Browser-test the interaction**
+- [x] **Step 6: Browser-test the interaction**
 
 Verify all five filters, keyboard activation, active states, an unknown-filter fallback through the function, `All` reset, and direct navigation to each of the five anchors.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add index.html tests/test_portfolio.py

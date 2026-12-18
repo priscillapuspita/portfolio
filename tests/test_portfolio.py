@@ -370,5 +370,61 @@ class CaseStudyTests(PortfolioTestCase):
         self.assertFalse(self.body.find_all("a", href="#experience"))
 
 
+class FilterBehaviourContractTests(PortfolioTestCase):
+    """Source-level contracts; runtime behaviour is checked in the browser."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.script = "\n".join(re.findall(r"<script>(.*?)</script>", cls.source, re.S))
+
+    def function_body(self, name):
+        match = re.search(r"function " + name + r"\([^)]*\) \{(.*?)\n        \}", self.script, re.S)
+        self.assertIsNotNone(match, f"{name} is missing")
+        return match.group(1)
+
+    def test_filter_function_normalises_unknown_values_to_all(self):
+        self.assertRegex(
+            self.script,
+            r"const PILLARS = \['all', 'content', 'communications', 'events', 'data'\];",
+        )
+        body = self.function_body("applyCaseStudyFilter")
+        self.assertIn("PILLARS.includes(filter) ? filter : 'all'", body)
+
+    def test_filter_function_updates_visibility_and_pressed_state(self):
+        body = self.function_body("applyCaseStudyFilter")
+        self.assertIn(".hidden = ", body)
+        self.assertIn("setAttribute('aria-pressed'", body)
+        self.assertIn("active === 'all'", body)
+
+    def test_single_delegated_click_handler(self):
+        self.assertEqual(self.script.count("addEventListener('click'"), 1)
+        self.assertIn("querySelector('.filter-bar').addEventListener('click'", self.script)
+        self.assertIn("closest('.filter-btn')", self.script)
+
+    def test_filter_result_is_announced(self):
+        status = self.section("filter-status")
+        self.assertEqual(status.attrs.get("role"), "status")
+        self.assertIn("filterStatus.textContent", self.function_body("applyCaseStudyFilter"))
+
+    def test_hash_reveals_case_study_before_focusing(self):
+        self.assertIn("window.addEventListener('hashchange', () => revealCaseStudyFromHash(true))", self.script)
+        self.assertIn("revealCaseStudyFromHash(false);", self.script)
+        body = self.function_body("revealCaseStudyFromHash")
+        reveal = body.index("applyCaseStudyFilter('all')")
+        self.assertLess(reveal, body.index("scrollIntoView"))
+        self.assertLess(reveal, body.index(".focus("))
+        self.assertIn("if (moveFocus)", body)
+
+    def test_case_studies_are_programmatically_focusable(self):
+        for card in self.body.with_class("case-study"):
+            with self.subTest(card=card.attrs["id"]):
+                self.assertEqual(card.attrs.get("tabindex"), "-1")
+
+    def test_in_page_links_keep_native_hash_navigation(self):
+        self.assertNotIn("preventDefault", self.script)
+        self.assertIn("scroll-behavior: smooth", self.source)
+
+
 if __name__ == "__main__":
     unittest.main()
