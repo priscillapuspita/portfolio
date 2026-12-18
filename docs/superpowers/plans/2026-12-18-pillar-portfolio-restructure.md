@@ -254,7 +254,7 @@ git commit -m "Complete portfolio archive and profile sections"
 - Consumes: Complete static page from Tasks 1–4.
 - Produces: verified production candidate with no unsupported copy, broken assets or responsive overflow.
 
-- [ ] **Step 1: Add and run final content-policy tests**
+- [x] **Step 1: Add and run final content-policy tests**
 
 Assert visible copy contains none of the forbidden buzzwords, exclamation marks or unsupported numeric results. Assert placeholders use only the approved forms. Run the full suite.
 
@@ -262,29 +262,29 @@ Run: `python3 -m unittest discover -s tests -v`
 
 Expected: PASS.
 
-- [ ] **Step 2: Validate HTML and repository references**
+- [x] **Step 2: Validate HTML and repository references**
 
 Run HTML parser validation, `git diff --check`, and a local-reference existence scan.
 
 Expected: no structural errors, whitespace errors or missing files.
 
-- [ ] **Step 3: Inspect desktop rendering**
+- [x] **Step 3: Inspect desktop rendering**
 
 At a desktop viewport, inspect section order, hero balance, metric hierarchy, method flow, all case-study cards, archive density, education, compact skills, hidden testimonials and contact. Exercise representative image lightboxes and every PDF/external link target.
 
-- [ ] **Step 4: Inspect mobile rendering**
+- [x] **Step 4: Inspect mobile rendering**
 
 At a narrow mobile viewport, verify no horizontal overflow; filters wrap; flow becomes stacked; cards and galleries remain readable; contact details do not clip.
 
-- [ ] **Step 5: Test reduced motion and keyboard use**
+- [x] **Step 5: Test reduced motion and keyboard use**
 
 Verify focus visibility, logical tab order, button activation, filter state announcement, direct anchors and existing lightbox close behaviour. Honour the current reduced-motion rules or add them where new transitions require coverage.
 
-- [ ] **Step 6: Fix each discovered issue test-first**
+- [x] **Step 6: Fix each discovered issue test-first**
 
 For every defect, add a regression assertion or reproducible browser check, observe failure, apply the minimal fix, and rerun the full suite.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add index.html tests/test_portfolio.py

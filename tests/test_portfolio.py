@@ -422,7 +422,7 @@ class FilterBehaviourContractTests(PortfolioTestCase):
                 self.assertEqual(card.attrs.get("tabindex"), "-1")
 
     def test_in_page_links_keep_native_hash_navigation(self):
-        self.assertNotIn("preventDefault", self.script)
+        self.assertNotIn('a[href^="#"]', self.script)
         self.assertIn("scroll-behavior: smooth", self.source)
 
 
@@ -601,6 +601,138 @@ class ProfileSectionTests(PortfolioTestCase):
                       "+31 616 266402", "linkedin.com/in/priscillapuspita"]:
             with self.subTest(value=value):
                 self.assertIn(value, text)
+
+
+FORBIDDEN_WORDS = ["passionate", "dynamic", "leverage", "results-driven", "synergy"]
+AMERICAN_SPELLINGS = [
+    "analyze", "analyzed", "analyzing", "visualization", "behavior", "prioritization",
+    "organization", "optimize", "optimization", "color", "center", "authorized", "favorite",
+]
+APPROVED_VISIBLE_PLACEHOLDERS = {DETAIL_PLACEHOLDER, RESULT_PLACEHOLDER}
+
+# Numbers that the approved brief or the current site supports.
+SUPPORTED_NUMBERS = {
+    "500K+", "18", "50+", "100", "195.6", "14.1", "25%", "8.1", "10+", "25th", "20th", "4.0",
+    "1", "19", "2016", "2020", "2022", "2023", "2025", "2026",
+    "+31", "616", "266402",
+}
+
+
+class ContentPolicyTests(PortfolioTestCase):
+    def visible_copy(self):
+        alts = [node.attrs.get("alt", "") for node in self.body.find_all("img") if not node.is_hidden()]
+        return self.body.visible_text() + " " + " ".join(alts)
+
+    def test_no_forbidden_words(self):
+        copy = self.visible_copy().lower()
+        for word in FORBIDDEN_WORDS:
+            with self.subTest(word=word):
+                self.assertNotRegex(copy, r"\b" + re.escape(word) + r"\b")
+
+    def test_no_exclamation_marks_or_questions(self):
+        copy = self.body.visible_text()
+        self.assertNotIn("!", copy)
+        self.assertNotIn("?", copy)
+
+    def test_british_spelling(self):
+        copy = self.visible_copy().lower()
+        for word in AMERICAN_SPELLINGS:
+            with self.subTest(word=word):
+                self.assertNotRegex(copy, r"\b" + word + r"\b")
+
+    def test_only_approved_placeholders_are_visible(self):
+        found = set(re.findall(r"\[[^\]]+\]", self.body.visible_text()))
+        self.assertEqual(found, APPROVED_VISIBLE_PLACEHOLDERS)
+
+    def test_no_unsupported_numbers(self):
+        tokens = re.findall(r"(?<!\w)\+?\d[\d.]*(?:K\+|\+|%|th)?", self.body.visible_text())
+        unsupported = sorted({t.rstrip(".") for t in tokens} - SUPPORTED_NUMBERS)
+        self.assertEqual(unsupported, [])
+
+
+class BalanceChecker(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stack, self.errors = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID_ELEMENTS:
+            self.stack.append((tag, self.getpos()))
+
+    def handle_endtag(self, tag):
+        if not self.stack or self.stack[-1][0] != tag:
+            self.errors.append(f"unexpected </{tag}> at {self.getpos()}, open: {self.stack[-1:]}")
+            return
+        self.stack.pop()
+
+
+class MarkupQualityTests(PortfolioTestCase):
+    def css(self):
+        return "\n".join(re.findall(r"<style>(.*?)</style>", self.source, re.S))
+
+    def test_tags_are_balanced(self):
+        checker = BalanceChecker()
+        checker.feed(self.source)
+        checker.close()
+        self.assertEqual(checker.errors, [])
+        self.assertEqual(checker.stack, [])
+
+    def test_ids_are_unique_and_references_resolve(self):
+        ids = [node.attrs["id"] for node in self.doc.iter() if "id" in node.attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for node in self.doc.iter():
+            ref = node.attrs.get("aria-labelledby")
+            if ref:
+                with self.subTest(ref=ref):
+                    self.assertIn(ref, ids)
+
+    def test_every_css_class_is_used(self):
+        used = set()
+        for node in self.doc.iter():
+            used.update((node.attrs.get("class") or "").split())
+        script = "\n".join(re.findall(r"<script>(.*?)</script>", self.source, re.S))
+        used.update(re.findall(r"classList\.\w+\('([\w-]+)'", script))
+        used.update(re.findall(r"closest\('\.([\w-]+)'\)", script))
+        css_without_values = re.sub(r"\{[^{}]*\}", "{}", self.css())
+        declared = set(re.findall(r"\.([a-zA-Z][\w-]*)", css_without_values))
+        self.assertEqual(sorted(declared - used), [])
+
+
+class AccessibilityTests(PortfolioTestCase):
+    def css(self):
+        return "\n".join(re.findall(r"<style>(.*?)</style>", self.source, re.S))
+
+    def script(self):
+        return "\n".join(re.findall(r"<script>(.*?)</script>", self.source, re.S))
+
+    def test_lightbox_triggers_are_keyboard_operable(self):
+        triggers = [n for n in self.body.iter() if n.attrs.get("onclick") == "openLightbox(this)"]
+        self.assertEqual(len(triggers), 17)
+        for trigger in triggers:
+            with self.subTest(img=trigger.find("img").attrs.get("src")):
+                self.assertEqual(trigger.attrs.get("role"), "button")
+                self.assertEqual(trigger.attrs.get("tabindex"), "0")
+        self.assertIn("e.key === 'Enter' || e.key === ' '", self.script())
+
+    def test_lightbox_is_a_labelled_dialog_that_restores_focus(self):
+        lightbox = self.section("lightbox")
+        self.assertEqual(lightbox.attrs.get("role"), "dialog")
+        self.assertEqual(lightbox.attrs.get("aria-modal"), "true")
+        close = lightbox.find("button")
+        self.assertEqual(close.attrs.get("type"), "button")
+        self.assertTrue(close.attrs.get("aria-label"))
+        script = self.script()
+        self.assertIn("lightboxOpener = document.activeElement", script)
+        self.assertIn("lightboxOpener.focus()", script)
+
+    def test_reduced_motion_is_honoured(self):
+        block = re.search(r"@media \(prefers-reduced-motion: reduce\) \{(.*?)\n        \}", self.css(), re.S)
+        self.assertIsNotNone(block)
+        for declaration in ("animation: none", "transition: none"):
+            self.assertIn(declaration, block.group(1))
+
+    def test_focus_is_visible(self):
+        self.assertRegex(self.css(), r":focus-visible \{\s*outline: 3px solid")
 
 
 if __name__ == "__main__":

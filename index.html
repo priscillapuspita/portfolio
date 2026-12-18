@@ -18,6 +18,20 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid #6366f1;
+            outline-offset: 3px;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
@@ -306,100 +320,9 @@
         .section-subtitle {
             text-align: center;
             color: #666;
-            margin-top: -1rem;
-            margin-bottom: 2rem;
+            max-width: 700px;
+            margin: -1rem auto 3rem;
             font-size: 1.1rem;
-        }
-
-        /* Experience Grid */
-        .experience-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .experience-card {
-            background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .experience-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        .experience-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.25rem;
-            color: #667eea;
-        }
-
-        .experience-card .company {
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 0.25rem;
-        }
-
-        .experience-card .meta {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-        }
-
-        .experience-card p {
-            margin-bottom: 0.75rem;
-        }
-
-        .experience-card ul {
-            margin-top: 0.5rem;
-        }
-
-        .experience-card li {
-            margin-bottom: 0.25rem;
-        }
-
-        .experience-card .date {
-            color: #999;
-        }
-
-        .experience-card .type {
-            background: #e0e7ff;
-            color: #6366f1;
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            font-weight: 500;
-        }
-
-        .experience-card .location {
-            color: #888;
-        }
-
-        .experience-card p {
-            color: #555;
-            margin-bottom: 0.75rem;
-        }
-
-        .experience-card ul {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
-
-        .experience-card li {
-            color: #555;
-            padding: 0.2rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .experience-card li::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: #667eea;
         }
 
         /* Selected Work */
@@ -546,26 +469,9 @@
             transition: opacity 0.3s;
         }
 
-        .gallery-item:hover .overlay {
+        .gallery-item:hover .overlay,
+        .gallery-item:focus-visible .overlay {
             opacity: 1;
-        }
-
-        .gallery-placeholder {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
-            border: 2px dashed #667eea;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #667eea;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .gallery-placeholder:hover {
-            background: linear-gradient(135deg, #e4e7f1 0%, #d1d5e8 100%);
-            border-color: #764ba2;
-            color: #764ba2;
         }
 
         /* Instagram Phone Frame */
@@ -645,7 +551,8 @@
             z-index: 5;
         }
 
-        .phone-frame:hover .overlay {
+        .phone-frame:hover .overlay,
+        .phone-frame:focus-visible .overlay {
             opacity: 1;
         }
 
@@ -821,11 +728,6 @@
             background: #e0e7ff;
             border-radius: 8px;
             text-align: center;
-        }
-
-        .skills-container {
-            display: grid;
-            gap: 2rem;
         }
 
         .skills-grid {
@@ -1114,13 +1016,6 @@
             border-bottom-color: white;
         }
 
-        /* Published Articles for Occam */
-        .occam-articles {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #eee;
-        }
-
         .article-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1180,18 +1075,6 @@
             background: #f8f9fa;
         }
 
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         /* Responsive */
         @media (max-width: 768px) {
             body {
@@ -1202,10 +1085,7 @@
             nav,
             section,
             .hero,
-            .hero-content,
-            .experience-grid,
-            .experience-card,
-            .skills-container {
+            .hero-content {
                 max-width: 100vw;
             }
 
@@ -1394,43 +1274,8 @@
                 gap: 1.5rem;
             }
 
-            .experience-card .meta {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-
-            .experience-card {
-                padding: 1.15rem;
-                border-radius: 12px;
-                min-width: 0;
-                max-width: 17.5rem;
-                margin-left: auto;
-                margin-right: auto;
-                overflow: hidden;
-            }
-
-            .experience-card h3 {
-                font-size: 1.25rem;
-                line-height: 1.25;
-                overflow-wrap: anywhere;
-            }
-
-            .experience-card p,
-            .experience-card li {
-                font-size: 0.95rem;
-                overflow-wrap: anywhere;
-            }
-
-            .experience-card h4,
             .section-subtitle {
                 overflow-wrap: anywhere;
-                max-width: 17.5rem !important;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .experience-card li {
-                padding-left: 1.2rem;
             }
 
             .gallery {
@@ -1524,10 +1369,6 @@
                 justify-content: center;
             }
 
-            .experience-card {
-                padding: 1rem;
-            }
-
             .phone-frame {
                 width: min(235px, 78vw);
                 height: min(480px, 160vw);
@@ -1575,15 +1416,6 @@
             border: none;
         }
 
-        /* Section subtitle */
-        .section-subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
     </style>
 </head>
 <body>
@@ -1727,14 +1559,14 @@
                 <p>Improved recurring processes by 25%.</p>
                 <h4>Samples and links</h4>
                 <div class="gallery">
-                    <div class="gallery-item" onclick="openLightbox(this)">
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/skyteam/newsletters/InHouse_InTouch_Feb_2025.png" alt="InHouse &amp; InTouch Newsletters - February 2026">
                         <div class="overlay">
                             <h4>InHouse &amp; InTouch Newsletters</h4>
                             <p>February 2026 Edition</p>
                         </div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox(this)">
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/skyteam/newsletters/Newsletter_Screenshot_2.png" alt="Newsletter Content Sample">
                         <div class="overlay">
                             <h4>Newsletter Content</h4>
@@ -1811,14 +1643,14 @@
                 <p><span class="placeholder">[RESULT TO CONFIRM]</span></p>
                 <h4>Samples and links</h4>
                 <div class="gallery">
-                    <div class="gallery-item" onclick="openLightbox(this)">
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/techpanda/techpanda-homepage.png" alt="TechPanda e-commerce homepage screenshot">
                         <div class="overlay">
                             <h4>TechPanda Homepage</h4>
                             <p>E-commerce experience</p>
                         </div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox(this)">
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/techpanda/techpanda-advice.png" alt="TechPanda advice and editorial content page screenshot">
                         <div class="overlay">
                             <h4>TechPanda Advice</h4>
@@ -1840,7 +1672,7 @@
                 <h3>SkyTeam Airline Alliance</h3>
                 <p class="archive-meta">In-flight article and Instagram posts · 2025–2026</p>
                 <div class="gallery">
-                    <div class="gallery-item" onclick="openLightbox(this)">
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/skyteam/inflight/skyteam_article_jan_2026.jpg" alt="SkyTeam In-Flight Article - January 2026">
                         <div class="overlay">
                             <h4>In-Flight Article</h4>
@@ -1849,7 +1681,7 @@
                     </div>
                 </div>
                 <div class="instagram-gallery">
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_1.png" alt="SkyTeam Instagram Post 1">
                             <div class="overlay">
@@ -1859,7 +1691,7 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_2.png" alt="SkyTeam Instagram Post 2">
                             <div class="overlay">
@@ -1869,7 +1701,7 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/skyteam/instagram/social_3.png" alt="SkyTeam Instagram Post 3">
                             <div class="overlay">
@@ -1887,7 +1719,7 @@
                 <p class="archive-meta">Brand and social media lead (volunteer) · Groningen · Apr–Jul 2025</p>
                 <p>Launch content for an Indonesian restaurant moving from pop-up to a permanent location.</p>
                 <div class="instagram-gallery">
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_1.jpg" alt="Jajanan Menu Showcase">
                             <div class="overlay">
@@ -1897,7 +1729,7 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_2.jpg" alt="Jajanan Grand Opening">
                             <div class="overlay">
@@ -1907,7 +1739,7 @@
                         </div>
                         <div class="phone-notch"></div>
                     </div>
-                    <div class="phone-frame" onclick="openLightbox(this)">
+                    <div class="phone-frame" role="button" tabindex="0" onclick="openLightbox(this)">
                         <div class="phone-screen">
                             <img src="images/jajanan/jajanan_post_3.jpg" alt="Jajanan Promotion">
                             <div class="overlay">
@@ -1937,21 +1769,21 @@
                     </div>
                 </div>
                 <div class="event-grid">
-                    <figure class="event-item" onclick="openLightbox(this)">
+                    <figure class="event-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/occam/events/traveloka_vaccination.jpg" alt="Traveloka COVID-19 Vaccination Initiative">
                         <figcaption>
                             <span class="event-title">Traveloka COVID-19 Vaccination Initiative</span>
                             <span class="event-desc">Employee vaccination drive coordination</span>
                         </figcaption>
                     </figure>
-                    <figure class="event-item" onclick="openLightbox(this)">
+                    <figure class="event-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/occam/events/kearney_women_event.jpg" alt="Kearney Empowering Women Event">
                         <figcaption>
                             <span class="event-title">Empowering Women by Kearney</span>
                             <span class="event-desc">Corporate women's leadership event</span>
                         </figcaption>
                     </figure>
-                    <figure class="event-item" onclick="openLightbox(this)">
+                    <figure class="event-item" role="button" tabindex="0" onclick="openLightbox(this)">
                         <img src="images/occam/events/ipot_launch_event.jpg" alt="IPOT Virtual Trading Launch">
                         <figcaption>
                             <span class="event-title">IPOT Platform Launch</span>
@@ -1996,13 +1828,13 @@
                         </ul>
 
                         <div class="thesis-gallery">
-                            <div class="thesis-image" onclick="openLightbox(this)">
+                            <div class="thesis-image" role="button" tabindex="0" onclick="openLightbox(this)">
                                 <img src="images/thesis/thesis-abstract.png" alt="Thesis Abstract">
                             </div>
-                            <div class="thesis-image" onclick="openLightbox(this)">
+                            <div class="thesis-image" role="button" tabindex="0" onclick="openLightbox(this)">
                                 <img src="images/thesis/spacex-wordcloud.png" alt="SpaceX Word Cloud Analysis">
                             </div>
-                            <div class="thesis-image" onclick="openLightbox(this)">
+                            <div class="thesis-image" role="button" tabindex="0" onclick="openLightbox(this)">
                                 <img src="images/thesis/nasa-wordcloud.png" alt="NASA Word Cloud Analysis">
                             </div>
                         </div>
@@ -2134,40 +1966,32 @@
     </footer>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close">&times;</button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close" aria-label="Close enlarged image">&times;</button>
         <img src="" alt="Enlarged view" id="lightbox-img">
     </div>
 
     <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = lightbox.querySelector('.lightbox-close');
+        let lightboxOpener = null;
+
         function openLightbox(element) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            
-            // Handle direct image path (string)
-            if (typeof element === 'string') {
-                lightboxImg.src = element;
-                lightboxImg.alt = 'Image';
-            } else if (element.classList.contains('phone-frame')) {
-                // Handle phone frame clicks
-                const img = element.querySelector('.phone-screen img');
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-            } else {
-                // Handle regular gallery items
-                const img = element.querySelector('img');
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-            }
-            
+            const img = element.querySelector('img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxOpener = document.activeElement;
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
+            lightboxClose.focus();
         }
 
         function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
             lightbox.classList.remove('active');
             document.body.style.overflow = '';
+            if (lightboxOpener) lightboxOpener.focus();
         }
 
         // Case-study filtering
@@ -2188,7 +2012,6 @@
                 button.setAttribute('aria-pressed', String(button.dataset.filter === active));
             });
             filterStatus.textContent = `Showing ${shown} of ${caseStudies.length} case studies.`;
-            return active;
         }
 
         function caseStudyFromHash() {
@@ -2219,10 +2042,18 @@
         revealCaseStudyFromHash(false);
         window.addEventListener('hashchange', () => revealCaseStudyFromHash(true));
 
-        // Close lightbox with Escape key
+        // Keyboard: Escape closes the lightbox and focus stays on its close button while open;
+        // Enter or Space opens a focused image.
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    lightboxClose.focus();
+                }
+            } else if (e.target.getAttribute('role') === 'button' && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                e.target.click();
             }
         });
     </script>
