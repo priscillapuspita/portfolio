@@ -731,7 +731,7 @@ class AccessibilityTests(PortfolioTestCase):
         for declaration in ("animation: none", "transition: none"):
             self.assertIn(declaration, block.group(1))
 
-    def test_placeholder_text_meets_contrast_minimum(self):
+    def test_small_text_meets_contrast_minimum(self):
         def luminance(hex_colour):
             digits = hex_colour[1:]
             if len(digits) == 3:
@@ -740,11 +740,24 @@ class AccessibilityTests(PortfolioTestCase):
             linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
             return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
-        rule = re.search(r"\.placeholder \{(.*?)\}", self.css(), re.S).group(1)
-        fg = re.search(r"\bcolor: (#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?);", rule).group(1)
-        bg = re.search(r"background: (#[0-9a-fA-F]{6});", rule).group(1)
-        lighter, darker = sorted([luminance(fg), luminance(bg)], reverse=True)
-        self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5)
+        def declaration(selector, prop):
+            pattern = r"(?<![\w-])" + prop + r": (#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?|white);"
+            for rule in re.findall(r"\n        " + re.escape(selector) + r" \{(.*?)\}", self.css(), re.S):
+                match = re.search(pattern, rule)
+                if match:
+                    return "#fff" if match.group(1) == "white" else match.group(1)
+            self.fail(f"no {prop} declared for {selector}")
+
+        # (text selector, selector whose background the text sits on)
+        for text, surface in [
+            (".placeholder", ".placeholder"),
+            (".pillar-tag", ".pillar-tag"),
+            (".case-study > h4", ".case-study"),
+        ]:
+            with self.subTest(text=text):
+                fg, bg = declaration(text, "color"), declaration(surface, "background")
+                lighter, darker = sorted([luminance(fg), luminance(bg)], reverse=True)
+                self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5)
 
     def test_focus_is_visible(self):
         self.assertRegex(self.css(), r":focus-visible \{\s*outline: 3px solid")
