@@ -300,30 +300,30 @@ git commit -m "Polish responsive portfolio experience"
 - Consumes: Verified production candidate from Task 5.
 - Produces: downloadable complete file and live GitHub Pages deployment.
 
-- [ ] **Step 1: Copy the complete verified `index.html` to outputs**
+- [x] **Step 1: Copy the complete verified `index.html` to outputs**
 
 Verify source and deliverable SHA-256 hashes match.
 
-- [ ] **Step 2: Run the final suite immediately before publication**
+- [x] **Step 2: Run the final suite immediately before publication**
 
 Run: `python3 -m unittest discover -s tests -v`
 
 Expected: PASS with zero failures.
 
-- [ ] **Step 3: Push `main`**
+- [x] **Step 3: Push `main`**
 
 Run: `git push origin main`.
 
 Expected: local `HEAD` equals `origin/main`.
 
-- [ ] **Step 4: Wait for GitHub Pages deployment**
+- [x] **Step 4: Wait for GitHub Pages deployment**
 
 Verify the workflow for the pushed commit completes successfully.
 
-- [ ] **Step 5: Verify the live page**
+- [x] **Step 5: Verify the live page**
 
 Fetch the cache-busted live HTML, rerun content/reference assertions against it, confirm representative images/PDFs return HTTP 200, and repeat filter/deep-link smoke tests in the browser.
 
-- [ ] **Step 6: Report delivery**
+- [x] **Step 6: Report delivery**
 
 Provide the complete downloadable `index.html`, live URL, exact changed-file list, commit hashes, verification evidence and every remaining `[TO CONFIRM]`/`[RESULT TO CONFIRM]` placeholder.
