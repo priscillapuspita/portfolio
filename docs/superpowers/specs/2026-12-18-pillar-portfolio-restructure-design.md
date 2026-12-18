@@ -249,4 +249,3 @@ Keep the current contact section, location, email, phone and LinkedIn links. The
 - Check desktop and mobile layouts for overflow, clipping and readable ordering.
 - Verify the live GitHub Pages deployment after publication.
 - Audit visible copy for forbidden buzzwords, American spelling in newly written text, invented facts and unsupported results.
-

@@ -630,7 +630,7 @@ class ContentPolicyTests(PortfolioTestCase):
                 self.assertNotRegex(copy, r"\b" + re.escape(word) + r"\b")
 
     def test_no_exclamation_marks_or_questions(self):
-        copy = self.body.visible_text()
+        copy = self.visible_copy()
         self.assertNotIn("!", copy)
         self.assertNotIn("?", copy)
 
@@ -730,6 +730,21 @@ class AccessibilityTests(PortfolioTestCase):
         self.assertIsNotNone(block)
         for declaration in ("animation: none", "transition: none"):
             self.assertIn(declaration, block.group(1))
+
+    def test_placeholder_text_meets_contrast_minimum(self):
+        def luminance(hex_colour):
+            digits = hex_colour[1:]
+            if len(digits) == 3:
+                digits = "".join(d * 2 for d in digits)
+            channels = [int(digits[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        rule = re.search(r"\.placeholder \{(.*?)\}", self.css(), re.S).group(1)
+        fg = re.search(r"\bcolor: (#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?);", rule).group(1)
+        bg = re.search(r"background: (#[0-9a-fA-F]{6});", rule).group(1)
+        lighter, darker = sorted([luminance(fg), luminance(bg)], reverse=True)
+        self.assertGreaterEqual((lighter + 0.05) / (darker + 0.05), 4.5)
 
     def test_focus_is_visible(self):
         self.assertRegex(self.css(), r":focus-visible \{\s*outline: 3px solid")
